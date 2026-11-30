@@ -1,5 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\InstagramReelController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'pages.home');
+Route::get('/', HomeController::class)->name('home');
+
+Route::get('/login', [LoginController::class, 'show'])->middleware('guest')->name('login');
+Route::post('/login', [LoginController::class, 'store'])->middleware(['guest', 'throttle:login'])->name('login.store');
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-reels'])->group(function (): void {
+    Route::redirect('/', '/admin/reels')->name('index');
+    Route::resource('reels', InstagramReelController::class)->except(['show']);
+});

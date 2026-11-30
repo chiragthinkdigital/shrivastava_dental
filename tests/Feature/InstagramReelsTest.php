@@ -2,10 +2,22 @@
 
 namespace Tests\Feature;
 
+use App\Models\InstagramReel;
+use Database\Seeders\InstagramReelSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class InstagramReelsTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(InstagramReelSeeder::class);
+    }
+
     public function test_home_page_renders_six_instagram_reel_links_in_order(): void
     {
         $response = $this->get('/');
@@ -33,5 +45,18 @@ class InstagramReelsTest extends TestCase
         $this->assertSame(6, substr_count($response->getContent(), 'Watch reel</span>'));
         $response->assertSee('role="region" aria-label="Instagram reels" tabindex="0"', false);
         $response->assertSee('aria-label="Watch reel 6 on Instagram"', false);
+    }
+
+    public function test_hidden_reels_are_not_rendered_on_the_homepage(): void
+    {
+        $this->get('/')->assertSee('aria-label="Watch reel 6 on Instagram"', false);
+
+        InstagramReel::where('sort_order', 6)->update(['is_active' => false]);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $this->assertSame(5, substr_count($response->getContent(), 'class="feedback-instagram-list__item"'));
+        $response->assertDontSee('https://www.instagram.com/reel/DJ9py3voRMy/?cnvx=bmRvcnZvM3cxYTky');
     }
 }

@@ -45,9 +45,8 @@ html,
 .service-list-item,
 .footer__copy,
 .button--type-secondary,
-.icon-button--type-secondary,
-.carousel-autoplay__button,
-.open-service-modal__close,
+  .icon-button--type-secondary,
+  .open-service-modal__close,
 .lava-cc__inner,
 .doctor-profile__initials {
   color: var(--palette-text);
@@ -153,44 +152,10 @@ dialog:has(.video-dialog__full--portrait) {
   max-width: 100%;
 }
 
-#team {
-  --team-transition-duration: 460ms;
-  --team-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#team .image-carousel__image {
-  opacity: 0;
-  transform: scale(1.015);
-  transition: opacity 260ms var(--team-transition-easing), transform 260ms var(--team-transition-easing);
-  will-change: opacity, transform;
-}
-
-#team .image-carousel__image--active {
-  opacity: 1;
-  transform: scale(1);
-  transition-duration: var(--team-transition-duration);
-}
-
-.team-info-panels {
-  display: grid;
-  align-content: start;
-}
-
-.team-info-panel {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition: opacity 260ms var(--team-transition-easing), transform 260ms var(--team-transition-easing), visibility 0s linear 260ms;
-  pointer-events: none;
-}
-
-.team-info-panel--active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  transition: opacity var(--team-transition-duration) var(--team-transition-easing), transform var(--team-transition-duration) var(--team-transition-easing), visibility 0s;
-  pointer-events: auto;
+#team .image-info-box__item--aside > .image-info-box__image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .about-manifest .scroll-box .doctor-profile__content {
@@ -208,19 +173,12 @@ dialog:has(.video-dialog__full--portrait) {
 }
 
 .about-manifest .scroll-box .doctor-profile__role,
-.about-manifest .scroll-box .doctor-profile__link,
-.about-manifest .scroll-box .team-info-panel__note {
+.about-manifest .scroll-box .doctor-profile__link {
   color: var(--palette-wine);
 }
 
 .about-manifest .scroll-box .doctor-profile__chip {
   border-color: var(--palette-wine);
-}
-
-.about-manifest .scroll-box .team-info-panel__note {
-  margin: var(--space-size-s) 0 0;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 @media screen and (width >= 720px) {
@@ -236,15 +194,6 @@ dialog:has(.video-dialog__full--portrait) {
 
   .about-manifest .image-info-box__item--main .scroll-box {
     padding-left: var(--space-size-s);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #team .image-carousel__image,
-  #team .image-carousel__image--active,
-  .team-info-panel,
-  .team-info-panel--active {
-    transition: none;
   }
 }
 
