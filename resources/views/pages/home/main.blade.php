@@ -1,6 +1,6 @@
 @php
 $teamMember = [
-    'image' => '/assets/img/e3547a40fe22-01.avif',
+    'image' => '/assets/img/Dr.kriti_shrivastava1.jpeg',
     'alt' => 'Dr. Kriti Shrivastava',
     'eyebrow' => 'Your dentist in Nashik',
     'name' => 'Dr. Kriti Shrivastava',
