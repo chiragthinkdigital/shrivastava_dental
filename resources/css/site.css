@@ -110,6 +110,10 @@ html,
   color: var(--palette-primary);
 }
 
+.contacts {
+  padding: var(--space-size-2xl-3xl) 0;
+}
+
 .map-link {
   display: block;
   text-decoration: none;
@@ -233,6 +237,14 @@ dialog:has(.video-dialog__full--portrait) {
   color: var(--palette-wine);
 }
 
+.faq {
+  padding: var(--space-size-2xl) 0;
+}
+
+.faq-categories {
+  gap: var(--space-size-m-l);
+}
+
 .footer-contact-link {
   border-bottom-color: var(--palette-wine);
 }
@@ -253,7 +265,7 @@ dialog:has(.video-dialog__full--portrait) {
 }
 
 .feedback-instagram {
-  padding: var(--space-size-4xl) 0;
+  padding: var(--space-size-2xl-3xl) 0;
   overflow: clip;
 }
 
