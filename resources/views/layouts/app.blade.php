@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="{{ $lang }}" class="lenis">
+﻿<!DOCTYPE html><html lang="{{ $lang }}" class="lenis">
 <head>
 @yield('head')
+@if (! empty($servicesPayload))
+<script>window.LAVA_SERVICES = @json($servicesPayload);</script>
+@endif
 @vite(['resources/css/site.css', 'resources/js/app.js'])
 </head>
 <body {!! $bodyAttributes !!}>

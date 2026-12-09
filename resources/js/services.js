@@ -1,3 +1,5 @@
-import services from '../data/services.json';
+﻿import services from '../data/services.json';
 
-window.LAVA_SERVICES = services;
+if (!window.LAVA_SERVICES) {
+    window.LAVA_SERVICES = services;
+}

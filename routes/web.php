@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\InstagramReelController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -14,4 +15,5 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:manage-reels'])->group(function (): void {
     Route::redirect('/', '/admin/reels')->name('index');
     Route::resource('reels', InstagramReelController::class)->except(['show']);
+    Route::resource('services', ServiceController::class)->only(['index', 'edit', 'update']);
 });
