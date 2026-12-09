@@ -183,6 +183,25 @@ dialog:has(.video-dialog__full--portrait) {
 
 .about-manifest .scroll-box .doctor-profile__chip {
   border-color: var(--palette-wine);
+  white-space: nowrap;
+}
+
+.about-manifest .scroll-box .doctor-profile__facts {
+  flex-wrap: nowrap;
+}
+
+/* Vertically center the doctor text beside the portrait image */
+.about-manifest .scroll-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+@media screen and (width < 720px) {
+  .about-manifest .scroll-box .doctor-profile__facts {
+    flex-wrap: wrap;
+  }
 }
 
 @media screen and (width >= 720px) {
@@ -192,8 +211,12 @@ dialog:has(.video-dialog__full--portrait) {
 }
 
 @media screen and (width >= 960px) {
+  .about-manifest .image-info-box__item--aside {
+    grid-column: 1 / span 5;
+  }
+
   .about-manifest .image-info-box__item--main {
-    grid-column: 8 / span 5;
+    grid-column: 7 / span 6;
   }
 
   .about-manifest .image-info-box__item--main .scroll-box {

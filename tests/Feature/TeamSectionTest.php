@@ -33,6 +33,6 @@ class TeamSectionTest extends TestCase
         $response->assertDontSee('image-carousel');
         $response->assertDontSee('carousel-autoplay');
         $response->assertDontSee('Go to slide');
-        $this->assertSame(1, substr_count($response->getContent(), '/assets/img/Dr.kriti_shrivastava.jpeg'));
+        $this->assertSame(1, substr_count($response->getContent(), '/assets/img/Dr.kriti_shrivastava.png'));
     }
 }
